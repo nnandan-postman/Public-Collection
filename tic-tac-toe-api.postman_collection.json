@@ -1,0 +1,197 @@
+{
+  "info": {
+    "name": "Tic-Tac-Toe API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "6096-f57fb440-714e-423f-ad54-17ce022a7691"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Game Meta Actions",
+      "item": [
+        {
+          "name": "Create Game",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"player1\": \"Player1Name\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/games",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "games"]
+            }
+          }
+        },
+        {
+          "name": "Get All Games",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/games",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "games"]
+            }
+          }
+        },
+        {
+          "name": "Get Specific Game",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/games/:gameId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "games", ":gameId"],
+              "variable": [
+                { "key": "gameId", "value": "<gameId>" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Game",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/games/:gameId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "games", ":gameId"],
+              "variable": [
+                { "key": "gameId", "value": "<gameId>" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reset Game",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/games/:gameId/reset",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "games", ":gameId", "reset"]
+            },
+            "description": "Reset the Tic-Tac-Toe game board for the specified gameId."
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Check if the API server is healthy."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Game Play Actions",
+      "item": [
+        {
+          "name": "Join Game",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerName\": \"Player2Name\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/games/:gameId/join",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "games", ":gameId", "join"],
+              "variable": [
+                { "key": "gameId", "value": "<gameId>" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Make Move",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"row\": 0,\n  \"col\": 0,\n  \"player\": \"X\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/games/:gameId/move",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "games", ":gameId", "move"],
+              "variable": [
+                { "key": "gameId", "value": "<gameId>" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reverse Move",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"moveId\": \"<moveId>\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/games/:gameId/reverse-move",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "games", ":gameId", "reverse-move"],
+              "variable": [
+                { "key": "gameId", "value": "<gameId>" }
+              ]
+            },
+            "description": "Reverse the last move or a specific move in the game."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Your feedback here\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/feedback",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "feedback"]
+        },
+        "description": "Submit feedback about the Tic-Tac-Toe API."
+      },
+      "response": []
+    }
+  ]
+}
